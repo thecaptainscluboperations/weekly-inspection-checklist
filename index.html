@@ -33,22 +33,25 @@
 <body class="min-h-full flex flex-col bg-slate-900 text-slate-100 antialiased selection:bg-cyan-500 selection:text-white">
 
   <header class="no-print sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-4 lg:px-8 py-3.5 flex items-center justify-between">
-    <div class="flex items-center space-x-3">
-      <div class="p-2.5 bg-gradient-to-tr from-cyan-600 to-blue-600 rounded-xl shadow-lg shadow-cyan-500/20">
+    <div class="flex items-start space-x-3.5">
+      <div class="p-2.5 bg-gradient-to-tr from-cyan-600 to-blue-600 rounded-xl shadow-lg shadow-cyan-500/20 mt-0.5 shrink-0">
         <i data-lucide="anchor" class="w-6 h-6 text-white"></i>
       </div>
       <div>
-        <h1 class="text-xl font-black tracking-tight text-white leading-none flex items-center gap-2">
-          <span id="header-vessel-name">VOODOO 10</span>
-          <span class="text-xs px-2 py-0.5 rounded-md bg-cyan-950 text-cyan-400 border border-cyan-800 font-mono font-bold">INSPECTION</span>
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white leading-none">
+          WEEKLY INSPECTION
         </h1>
-        <p class="text-xs text-slate-400 mt-1 font-medium">Weekly Safety, Sanitation & Operational Audit</p>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1 font-medium">Weekly Safety Inspection, Deep Cleaning & Operational Audit</p>
+        <div class="mt-2 inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-cyan-950/90 border border-cyan-800/80">
+          <span class="text-[10px] uppercase font-bold tracking-wider text-cyan-400">Boat:</span>
+          <span id="header-vessel-name" class="text-xs font-mono font-black text-white">VOODOO 10</span>
+        </div>
       </div>
     </div>
 
     <!-- Navigation Tabs -->
     <div class="flex items-center space-x-2">
-      <button onclick="switchTab('inspection')" id="nav-inspection-btn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center space-x-2 bg-cyan-600 text-white shadow-lg shadow-cyan-600/20">
+      <button onclick="switchTab('inspection')" id="nav-inspection-btn" class="hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center space-x-2 bg-cyan-600 text-white shadow-lg shadow-cyan-600/20">
         <i data-lucide="clipboard-check" class="w-4 h-4"></i>
         <span>Active Audit</span>
       </button>
@@ -58,8 +61,8 @@
         <span id="history-count-badge" class="px-2 py-0.5 text-xs bg-slate-700 text-cyan-400 rounded-full font-bold ml-1">0</span>
       </button>
 
-      <!-- Live Cloud Sync Status Badge -->
-      <div id="cloud-status-badge" class="hidden sm:flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-emerald-950/80 border border-emerald-700/80 text-emerald-400 text-xs font-bold shadow-inner" title="Connected to Shared Realtime Fleet Database">
+      <!-- Live Cloud Sync Status Badge (Hidden from header UI) -->
+      <div id="cloud-status-badge" class="hidden items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-emerald-950/80 border border-emerald-700/80 text-emerald-400 text-xs font-bold shadow-inner" title="Connected to Shared Realtime Fleet Database">
         <span class="relative flex h-2 w-2">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
           <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -189,8 +192,21 @@
               <div>
                 <label class="block text-xs font-semibold text-slate-300 mb-1">Inspector Full Name *</label>
                 <div class="relative">
-                  <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
-                  <input type="text" id="inspector-name" placeholder="Enter inspector name" class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 transition" />
+                  <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5 z-10 pointer-events-none"></i>
+                  <select id="inspector-name" class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-3 py-2 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 transition cursor-pointer">
+                    <option value="">-- Select Inspector --</option>
+                    <option value="Toch">Toch</option>
+                    <option value="Normel">Normel</option>
+                    <option value="Hermann">Hermann</option>
+                    <option value="Rahul">Rahul</option>
+                    <option value="Jany">Jany</option>
+                    <option value="Ariel">Ariel</option>
+                    <option value="Emma">Emma</option>
+                    <option value="Kuddus">Kuddus</option>
+                    <option value="Molar">Molar</option>
+                    <option value="Shabu">Shabu</option>
+                    <option value="Justin">Justin</option>
+                  </select>
                 </div>
               </div>
 
@@ -344,7 +360,11 @@
             </h2>
             <p class="text-xs text-slate-400 mt-1">Review, re-print, or export historical audit logs for your fleet.</p>
           </div>
-          <div class="flex items-center space-x-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="switchTab('inspection')" class="px-3.5 py-2 bg-cyan-600 hover:bg-cyan-500 text-xs font-bold rounded-xl text-white transition flex items-center space-x-1.5 shadow">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>Back to Inspection</span>
+            </button>
             <button onclick="exportAllDataJSON()" class="px-3.5 py-2 bg-slate-700 hover:bg-slate-600 text-xs font-semibold rounded-xl text-slate-200 transition flex items-center space-x-1.5 border border-slate-600">
               <i data-lucide="download" class="w-4 h-4"></i>
               <span>Export JSON</span>
@@ -925,12 +945,6 @@
       const badge = document.getElementById('cloud-status-badge');
       const statusText = document.getElementById('cloud-status-text');
       if (badge && statusText) {
-        badge.classList.remove('hidden');
-        if (isOnline) {
-          badge.className = "hidden sm:flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-emerald-950/80 border border-emerald-700/80 text-emerald-400 text-xs font-bold shadow-inner";
-        } else {
-          badge.className = "hidden sm:flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-amber-950/80 border border-amber-700/80 text-amber-400 text-xs font-bold shadow-inner";
-        }
         statusText.innerText = text;
       }
     }
@@ -953,19 +967,16 @@
     function switchTab(tab) {
       const tabInspection = document.getElementById('tab-inspection');
       const tabHistory = document.getElementById('tab-history');
-      const btnInspection = document.getElementById('nav-inspection-btn');
       const btnHistory = document.getElementById('nav-history-btn');
 
       if (tab === 'inspection') {
         tabInspection.classList.remove('hidden');
         tabHistory.classList.add('hidden');
-        btnInspection.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center space-x-2 bg-cyan-600 text-white shadow-lg shadow-cyan-600/20";
         btnHistory.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center space-x-2 bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700";
       } else {
         tabInspection.classList.add('hidden');
         tabHistory.classList.remove('hidden');
         btnHistory.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center space-x-2 bg-cyan-600 text-white shadow-lg shadow-cyan-600/20";
-        btnInspection.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center space-x-2 bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700";
         renderHistoryList();
       }
     }
