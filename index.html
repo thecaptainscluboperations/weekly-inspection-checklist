@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Boat Weekly Inspection Checklist - AUH Fleet</title>
+  <title>Boats Weekly Inspection Checklist - TCC Fleet</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -39,12 +39,18 @@
       </div>
       <div>
         <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white leading-none">
-          WEEKLY INSPECTION
+          INSPECTION
         </h1>
-        <p class="text-xs sm:text-sm text-slate-300 mt-1 font-medium">Weekly Safety Inspection, Deep Cleaning & Operational Audit</p>
-        <div class="mt-2 inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-cyan-950/90 border border-cyan-800/80">
-          <span class="text-[10px] uppercase font-bold tracking-wider text-cyan-400">Boat:</span>
-          <span id="header-vessel-name" class="text-xs font-mono font-black text-white">VOODOO 10</span>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1 font-medium">Weekly Safety Inspection, Deep Cleaning  &amp; Operational Audit</p>
+        <div class="mt-2 flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-slate-800 border border-slate-700">
+            <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400">City:</span>
+            <span id="header-city-name" class="text-xs font-mono font-bold text-amber-400">ABU DHABI</span>
+          </div>
+          <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md bg-cyan-950/90 border border-cyan-800/80">
+            <span class="text-[10px] uppercase font-bold tracking-wider text-cyan-400">Boat:</span>
+            <span id="header-vessel-name" class="text-xs font-mono font-black text-white">SELECT BOAT</span>
+          </div>
         </div>
       </div>
     </div>
@@ -82,11 +88,11 @@
           
           <div class="flex items-start space-x-3.5">
             <div id="deep-clean-icon-bg" class="p-3 rounded-2xl bg-slate-700/50 text-slate-400 border border-slate-600 shrink-0">
-              <i data-lucide="sparkles" class="w-7 h-7"></i>
+              <i data-lucide="mop" class="w-7 h-7"></i>
             </div>
             <div>
               <div class="flex items-center space-x-2">
-                <span class="text-xs font-black tracking-wider uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Prerequisite Condition</span>
+                <span class="text-xs font-black tracking-wider uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Deep Cleaning is Required</span>
                 <span id="deep-clean-badge" class="text-xs font-bold px-2 py-0.5 rounded bg-rose-950 text-rose-400 border border-rose-800">NOT DONE ❎</span>
               </div>
               <h2 class="text-lg font-black text-white mt-1">Boat Deep Cleaning Status</h2>
@@ -125,63 +131,36 @@
             </h2>
             
             <div class="space-y-3">
+              <div>
+                <label for="city-select" class="block text-xs font-semibold text-slate-300 mb-1">Select Your City *</label>
+                <div class="relative">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400 absolute left-3 top-2.5 z-10 pointer-events-none"></i>
+                  <select id="city-select" onchange="handleCityChange()" oninput="handleCityChange()" class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-8 pr-3 py-2 text-xs font-extrabold text-amber-300 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition cursor-pointer">
+                    <option value="">-- Select City --</option>
+                    <option value="DUBAI">DUBAI</option>
+                    <option value="ABU DHABI" selected>ABU DHABI</option>
+                    <option value="MUSCAT">MUSCAT</option>
+                    <option value="AL MANAMA">AL MANAMA</option>
+                    <option value="DOHA">DOHA</option>
+                    <option value="JEDDAH">JEDDAH</option>
+                    <option value="KUWAIT CITY">KUWAIT CITY</option>
+                    <option value="RAS AL KHAIMAH">RAS AL KHAIMAH</option>
+                  </select>
+                </div>
+              </div>
+
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-300 mb-1">Boat Name *</label>
+                  <label for="boat-select" class="block text-xs font-semibold text-slate-300 mb-1">Boat Name *</label>
                   <div class="relative">
-                    <i data-lucide="anchor" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-3 z-10"></i>
-                    <select id="vessel-name" onchange="handleBoatChange()" class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-8 pr-2 py-2 text-xs font-bold text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition cursor-pointer">
-                      <option value="GULFCRAFT 31">GULFCRAFT 31</option>
-                      <option value="ASM 1">ASM 1</option>
-                      <option value="ASM 2">ASM 2</option>
-                      <option value="ASM 10">ASM 10</option>
-                      <option value="SILVERCRAFT 3">SILVERCRAFT 3</option>
-                      <option value="SILVERCRAFT 5">SILVERCRAFT 5</option>
-                      <option value="SILVERCRAFT 7">SILVERCRAFT 7</option>
-                      <option value="SILVERCRAFT 10">SILVERCRAFT 10</option>
-                      <option value="SEAMASTER 5">SEAMASTER 5</option>
-                      <option value="SEAMASTER 13">SEAMASTER 13</option>
-                      <option value="DINO 2">DINO 2</option>
-                      <option value="DINO 8">DINO 8</option>
-                      <option value="DINO 9">DINO 9</option>
-                      <option value="VOODOO 4">VOODOO 4</option>
-                      <option value="VOODOO 9">VOODOO 9</option>
-                      <option value="VOODOO 10" selected>VOODOO 10</option>
-                      <option value="PHENOM 11">PHENOM 11</option>
-                      <option value="PHENOM 17">PHENOM 17</option>
-                      <option value="SEARAY 3">SEARAY 3</option>
-                      <option value="SEARAY 4">SEARAY 4</option>
-                      <option value="SEARAY 6">SEARAY 6</option>
-                      <option value="REGAL 2">REGAL 2</option>
-                      <option value="REGAL 11">REGAL 11</option>
-                      <option value="REGAL 20">REGAL 20</option>
-                      <option value="XR7 EMP">XR7 EMP</option>
-                      <option value="HAYARI">HAYARI</option>
-                      <option value="HOUSE BOAT">HOUSE BOAT</option>
-                      <option value="SEAMASTER 11">SEAMASTER 11</option>
-                      <option value="PHENOM 19">PHENOM 19</option>
-                      <option value="SEAMASTER 14">SEAMASTER 14</option>
-                      <option value="SEAMASTER 2">SEAMASTER 2</option>
-                      <option value="H240">H240</option>
-                      <option value="BAYLINER VR">BAYLINER VR</option>
-                      <option value="XR7 YAS">XR7 YAS</option>
-                      <option value="REGAL 6">REGAL 6</option>
-                      <option value="FS 205">FS 205</option>
-                      <option value="PHENOM 9">PHENOM 9</option>
-                      <option value="PHENOM 1">PHENOM 1</option>
-                      <option value="HIPSTER">HIPSTER</option>
-                      <option value="TIGE">TIGE</option>
-                      <option value="STAR CRAFT SC">STAR CRAFT SC</option>
-                      <option value="FOURWINNS SIGNATURE">FOURWINNS SIGNATURE</option>
-                      <option value="STAR CRAFT COASTAL">STAR CRAFT COASTAL</option>
-                      <option value="REGAL 9">REGAL 9</option>
-                      <option value="DINO 5">DINO 5</option>
-                      <option value="SEAMASTER 8">SEAMASTER 8</option>
+                    <i data-lucide="anchor" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5 z-10 pointer-events-none"></i>
+                    <select id="boat-select" onchange="handleBoatChange()" oninput="handleBoatChange()" class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-8 pr-2 py-2 text-xs font-bold text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                      <option value="">-- Select Boat --</option>
                     </select>
                   </div>
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-300 mb-1 flex items-center justify-between">
+                  <label for="license-exp-date" class="block text-xs font-semibold text-slate-300 mb-1 flex items-center justify-between">
                     <span>License Expiry</span>
                     <span id="license-expiry-status" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded"></span>
                   </label>
@@ -190,29 +169,18 @@
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Inspector Full Name *</label>
+                <label for="inspector-name" class="block text-xs font-semibold text-slate-300 mb-1">Inspected By *</label>
                 <div class="relative">
                   <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5 z-10 pointer-events-none"></i>
-                  <select id="inspector-name" class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-3 py-2 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 transition cursor-pointer">
+                  <select id="inspector-name" class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-3 py-2 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                     <option value="">-- Select Inspector --</option>
-                    <option value="Toch">Toch</option>
-                    <option value="Normel">Normel</option>
-                    <option value="Hermann">Hermann</option>
-                    <option value="Rahul">Rahul</option>
-                    <option value="Jany">Jany</option>
-                    <option value="Ariel">Ariel</option>
-                    <option value="Emma">Emma</option>
-                    <option value="Kuddus">Kuddus</option>
-                    <option value="Molar">Molar</option>
-                    <option value="Shabu">Shabu</option>
-                    <option value="Justin">Justin</option>
                   </select>
                 </div>
               </div>
 
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-300 mb-1">Audit Date</label>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Inspection Date</label>
                   <input type="date" id="inspection-date" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 transition" />
                 </div>
                 <div>
@@ -227,8 +195,8 @@
             </div>
           </div>
 
-          <div id="license-status-tag" class="pt-3 border-t border-slate-700/60 flex justify-between items-center text-xs text-slate-400">
-            <span>Selected Boat: <strong id="vessel-display-tag" class="text-white font-bold">VOODOO 10</strong></span>
+          <div id="license-status-tag" class="pt-3 border-t border-slate-700/60 flex flex-wrap justify-between items-center gap-2 text-xs text-slate-400">
+            <span>Boat: <strong id="vessel-display-tag" class="text-white font-bold">Not Selected</strong></span>
             <span>License Exp: <strong id="license-display-tag" class="text-amber-400 font-bold">dd/mm/yyyy</strong></span>
           </div>
         </div>
@@ -346,7 +314,7 @@
         <div class="flex items-center gap-2 w-full md:w-auto justify-end">
           <button onclick="fetchCloudReports(true)" class="px-3.5 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-xs font-bold text-white rounded-xl transition flex items-center space-x-1.5 shadow active:scale-95">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5" id="sync-spin-icon"></i>
-            <span>Refresh Cloud Logs</span>
+            <span>Sync Now</span>
           </button>
         </div>
       </div>
@@ -358,180 +326,205 @@
               <i data-lucide="archive" class="w-5 h-5 text-cyan-400"></i>
               Saved Inspection Records
             </h2>
-            <p class="text-xs text-slate-400 mt-1">Review, re-print, or export historical audit logs for your fleet.</p>
+            <p class="text-xs text-slate-400 mt-1">Review, filter, re-print, or export historical audit logs for your fleet.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <select id="history-city-filter" onchange="renderHistoryList()" class="px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs font-bold text-amber-300 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+              <option value="ALL">All Cities</option>
+              <option value="DUBAI">DUBAI</option>
+              <option value="ABU DHABI">ABU DHABI</option>
+              <option value="MUSCAT">MUSCAT</option>
+              <option value="AL MANAMA">AL MANAMA</option>
+              <option value="DOHA">DOHA</option>
+              <option value="JEDDAH">JEDDAH</option>
+              <option value="KUWAIT CITY">KUWAIT CITY</option>
+              <option value="RAS AL KHAIMAH">RAS AL KHAIMAH</option>
+            </select>
             <button onclick="switchTab('inspection')" class="px-3.5 py-2 bg-cyan-600 hover:bg-cyan-500 text-xs font-bold rounded-xl text-white transition flex items-center space-x-1.5 shadow">
               <i data-lucide="arrow-left" class="w-4 h-4"></i>
               <span>Back to Inspection</span>
             </button>
-            <button onclick="exportAllDataJSON()" class="px-3.5 py-2 bg-slate-700 hover:bg-slate-600 text-xs font-semibold rounded-xl text-slate-200 transition flex items-center space-x-1.5 border border-slate-600">
+            <button onclick="exportAllDataJSON()" class="px-3.5 py-2 bg-slate-700 hover:bg-slate-600 text-xs font-bold rounded-xl text-white transition flex items-center space-x-1.5 shadow">
               <i data-lucide="download" class="w-4 h-4"></i>
               <span>Export JSON</span>
-            </button>
-            <button onclick="clearHistory()" class="px-3.5 py-2 bg-rose-950/40 border border-rose-800/60 hover:bg-rose-900/60 text-xs font-semibold rounded-xl text-rose-300 transition flex items-center space-x-1.5">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-              <span>Clear Local Cache</span>
             </button>
           </div>
         </div>
 
-        <div id="history-list" class="space-y-4">
-          <!-- Dynamically populated -->
+        <div id="history-list" class="space-y-3">
+          <!-- Saved reports populated dynamically -->
         </div>
       </div>
     </div>
+
   </main>
 
-  <div id="report-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 hidden">
-    <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden print-card">
-      
-      <!-- Modal Header -->
-      <div class="no-print p-4 bg-slate-900 border-b border-slate-700 flex justify-between items-center">
+  <!-- Printable Report Modal -->
+  <div id="report-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-4xl mx-auto bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden print-card">
+      <div class="no-print bg-slate-800 px-5 py-3.5 border-b border-slate-700 flex items-center justify-between">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-400">Inspection Report Preview</span>
         <div class="flex items-center space-x-2">
-          <i data-lucide="file-check" class="w-5 h-5 text-cyan-400"></i>
-          <h3 class="font-bold text-white text-base">Weekly Marine Inspection Summary Sheet</h3>
-        </div>
-        <button onclick="closeModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <!-- Modal Printable Body -->
-      <div id="modal-content" class="p-6 overflow-y-auto space-y-6 text-slate-100 bg-slate-800">
-        <!-- Dynamically filled on open -->
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="no-print p-4 bg-slate-900 border-t border-slate-700 flex justify-between items-center">
-        <span class="text-xs text-slate-400">Press Print to generate a physical paper or PDF copy.</span>
-        <div class="flex space-x-2">
-          <button onclick="window.print()" class="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs rounded-xl transition flex items-center space-x-2 shadow">
-            <i data-lucide="printer" class="w-4 h-4"></i>
-            <span>Print Report</span>
+          <button onclick="window.print()" class="px-4 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold rounded-lg transition flex items-center space-x-1.5 shadow">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span>View / Save PDF</span>
           </button>
-          <button onclick="closeModal()" class="px-5 py-2.5 bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-xs rounded-xl transition">
+          <button onclick="closeModal()" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-bold rounded-lg transition">
             Close
           </button>
         </div>
       </div>
+      <div id="modal-content" class="p-6 space-y-5"></div>
     </div>
   </div>
 
-  <div id="toast" class="fixed bottom-5 right-5 z-50 flex items-center space-x-3 bg-slate-800 border border-cyan-500/50 text-white px-4 py-3 rounded-xl shadow-2xl transition-all duration-300 transform translate-y-20 opacity-0 pointer-events-none">
-    <div id="toast-icon" class="text-cyan-400">
-      <i data-lucide="info" class="w-5 h-5"></i>
-    </div>
-    <span id="toast-message" class="text-sm font-medium">Notification message</span>
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 bg-slate-800 border border-cyan-700/80 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toast-icon" class="text-cyan-400"></div>
+    <span id="toast-message" class="text-xs font-bold"></span>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'voodoo10-fleet-inspection';
+  <!-- Core UI & Dropdown Logic (Runs immediately without waiting for network modules) -->
+  <script>
+    const FLEET_DIRECTORY = {
+      "DUBAI": {
+        boats: [
+          "Phenom 13", "Phenom 5", "Phenom 6", "Regal 14", "Four Winns", "Regal 15",
+          "Star Craft SCX", "Phenom 12", "Maxum", "Sea Ray 7", "Bayliner 1", "Regal 16",
+          "Silver Craft HT 8", "Bayliner Cabin", "Sea Ray 8", "Silver Craft HT 9",
+          "Sea Ray 5 (DH)", "Phenom 18", "Regal 17", "Regal 18", "Silver Craft 11",
+          "Regal 19", "Regal 21", "Beneteau 52", "MasterCraft Wakesurfing", "Regal 12",
+          "Regal 1", "Voodoo 1", "Dino 1", "Chaparral 2", "XR-7 (3)", "Voodoo 5",
+          "Regal 4", "Voodoo 6", "Rinker 2", "FS 275 Bowrider", "Sea Ray 2",
+          "Silver Craft 2", "Phenom 2", "Phenom 4", "Silver Craft 4", "COBALT",
+          "Fs Yacht 1", "Regal 10 Cabin", "Regal 13", "Regal 7", "Regal 8",
+          "Doral 3 Cabin", "Voodoo 7", "Chaparral 3", "Phenom 20 (CM)", "Asm 4",
+          "Sea Master 12", "Sea Master 5", "Voodoo 8", "Voodoo 2", "Phenom 21",
+          "Sea Master 4", "Sea Master 10", "Phenom 14", "Phenom 15", "Regal 5",
+          "Phenom 3", "Sea Master 3", "Phenom 10", "Dino 3", "Dino 4", "Sea Master 1",
+          "Silver Craft 6", "ASM 3 (JHM)", "Dino 6", "ASM 6", "Sea Master 15",
+          "Al Hayarri 34 2"
+        ],
+        inspectors: [
+          "BENARD DISONGE OBIE", "ALEX PICHAI", "OJEI ELVIS ATEM", "GODSWILL UNCHENNA",
+          "SAMANTHA KUMARA", "DHANUSH RAMLINGHAM", "AKILRAJ RAJU", "ETIENNE ZELUIE",
+          "CHARLIE VILLANUEVA", "PETER SSEMATIMBA", "GILBERT EPIE", "ELVIS EBAICHA AKO",
+          "HERVE EKWE LONGUE", "JUNIOR JUMA MUTAGUBYA", "BORIS FOYAN",
+          "SHALINDU SAKALASOORIYAGE", "TIBIN ROMARIO", "AHMED KHAIRY", "AFZAL MUHAMMAD",
+          "SONE FRITZ", "PROSPER FERDINANT", "ROLAND ATABE", "ARSEINE JATTA",
+          "RAJA DEVA DEVARAJAN", "GREENIF RAJU", "JOSPEN KWASI", "HUSAMA MAKUBO",
+          "JOSEPH MUWEREZA", "CONRAD BONAM", "ISAAC KIPROP KIPSANG"
+        ]
+      },
+      "ABU DHABI": {
+        boats: [
+          "Sea Master 13", "House Boat", "Al Hayarri 1", "Regal 20", "Silver Craft HT 10",
+          "ASM 10", "Phenom 17", "Voodoo 10", "Regal 2", "Phenom 11", "Sea Ray 6",
+          "Dino 9", "Voodoo 9", "Silver Craft 3", "Sea Master 6", "Dino 8", "XR-7 (1)",
+          "Dino 2", "Voodoo 4", "Gulf Craft 31", "Silver Craft 5", "ASM 1",
+          "Silver Craft 7", "Regal 11", "Sea Ray 3", "Sea Ray 4", "ASM 2",
+          "Four Winns Signature", "Tige", "Phenom 9", "Sea Master 8", "Phenom 1",
+          "Bayliner VR", "Dino 5", "Regal 9", "Regal 6", "Star Craft SC", "XR-7 (2)",
+          "Hipster", "H240", "Star Craft Coastal", "Fs 205", "Sea Master  2",
+          "Sea Master  14", "Phenom 19", "Sea Master 11"
+        ],
+        inspectors: [
+          "TOCHUKWU OKOLI", "NORMEL JAGORII", "HERMANN BRICE", "RAHUL TANDEL",
+          "JANY YESUDHAS", "ARIEL ANGELO", "EMMANUEL OSEI", "RUHUL KUDDUS GAZI",
+          "ETIENNE MOLAR", "SHABU UDDIN NURU NABI", "JUSTIN FRANCISCO",
+          "DESTINY AFOASEH", "RONALD MUKISA", "VALENTINE OKON",
+          "LOKURGE AMINDU DULARA", "RAVINDU KALHARA", "FARLANE DRICK",
+          "ZAKARI ABDUL RACHMAN", "CHARLES NTAMBI"
+        ]
+      },
+      "MUSCAT": {
+        boats: [
+          "Din0 7", "Asm 7", "Silver Craft 36 CC", "Asm 8", "Phenom 16"
+        ],
+        inspectors: [
+          "HAMID OSMAN", "CHRISTOPHER NJACHI", "LAWRENCE WASSAWA", "SABIR JUNAS MOKHA"
+        ]
+      },
+      "AL MANAMA": {
+        boats: [
+          "Al Dhaen 310 CC", "Phenom 23 (BH)"
+        ],
+        inspectors: [
+          "SUDHEESAN CHINDAN"
+        ]
+      },
+      "DOHA": {
+        boats: [
+          "Sea Master 7", "Phenom 8", "Phenom 22", "Sea Master 16"
+        ],
+        inspectors: [
+          "KHALPHAN MOHAMED BULUSH", "ANBU PRADU MARCELIN"
+        ]
+      },
+      "JEDDAH": {
+        boats: [
+          "Silver Craft HT 15", "Asm 13"
+        ],
+        inspectors: [
+          "HUSSAM SAMMAN", "JAMAL HAMEED SAEED SALEH", "CHRISTOPHER EDOZIE", "ANISH ARULAPPAN"
+        ]
+      },
+      "KUWAIT CITY": {
+        boats: [
+          "Sea Master 9 (RAM)", "ASM 11", "Silver Craft HT 12", "ASM 12",
+          "Silver Craft HT 14", "M Craft 32"
+        ],
+        inspectors: [
+          "KANSHANA FERNANDO", "JACOB AWIREDU", "DIPESHBHAIL D TANDEL",
+          "SAMUEL OGOCHUKWU", "CARLOS BUDROH"
+        ]
+      },
+      "RAS AL KHAIMAH": {
+        boats: [
+          "Phenom 7", "Asm 5"
+        ],
+        inspectors: [
+          "JITHIN SEBASTIAN"
+        ]
+      }
+    };
 
     let VESSEL_INFO = {
-      name: "VOODOO 10",
+      city: "ABU DHABI",
+      name: "",
       licenseExp: "",
       deepCleaned: "no"
     };
 
     const CHECKLIST_ITEMS = [
       { id: 'stainless_polished', category: 'Deck & Hull Hardware', name: 'Stainless polished', detail: 'Check all railings, cleats & fittings polished' },
-      { id: 'anchors_2', category: 'Deck & Hull Hardware', name: '2 anchors', detail: 'Primary bow anchor & spare stern anchor present' },
-      { id: 'life_ring', category: 'Safety Equipment', name: 'Life ring', detail: 'USCG approved life ring buoy secured' },
-      { id: 'anchor_lights', category: 'Navigation & Electrical', name: 'Anchor lights', detail: '360° white masthead/anchor light functional' },
-      { id: 'nav_lights', category: 'Navigation & Electrical', name: 'Navigation lights', detail: 'Port (Red) & Starboard (Green) running lights work' },
-      { id: 'interior_lights', category: 'Navigation & Electrical', name: 'Interior lights', detail: 'All cabin & courtesy lights operational' },
-      { id: 'two_clean_fenders', category: 'Deck & Hull Hardware', name: 'Two clean fenders', detail: '2 heavy duty fenders cleaned & inflated' },
-      { id: 'mooring_lines', category: 'Deck & Hull Hardware', name: 'Mooring lines', detail: 'Ropes & dock lines clean and in good condition' },
-      { id: 'gps_sonar', category: 'Electronics & Dashboard', name: 'GPS sonar', detail: 'Display powers on & chart/sonar operational' },
+      { id: 'anchors_2', category: 'Deck & Hull Hardware', name: '2 anchors', detail: 'check bow anchor & spare stern anchor with good ropes present' },
+      { id: 'life_ring', category: 'Safety Equipment', name: 'Life ring', detail: 'check life ring with rope' },
+      { id: 'anchor_lights', category: 'Navigation & Electrical', name: 'Anchor lights', detail: 'Anchor light functional?' },
+      { id: 'nav_lights', category: 'Navigation & Electrical', name: 'Navigation lights', detail: 'Port (Red) & Starboard (Green) running lights working?' },
+      { id: 'interior_lights', category: 'Navigation & Electrical', name: 'Interior lights', detail: 'All cabin & courtesy lights operational?' },
+      { id: 'two_clean_fenders', category: 'Deck & Hull Hardware', name: 'Two clean fenders', detail: 'Fenders cleaned & inflated?' },
+      { id: 'mooring_lines', category: 'Deck & Hull Hardware', name: 'Mooring lines', detail: 'Ropes & dock lines clean and in good condition?' },
+      { id: 'gps_sonar', category: 'Electronics & Dashboard', name: 'GPS sonar', detail: 'GPS sonar and fish finder operational?' },
       { id: 'gps_cover', category: 'Electronics & Dashboard', name: 'GPS cover', detail: 'Protective sun cover stored & intact' },
       { id: 'fire_extinguisher', category: 'Safety Equipment', name: 'Fire extinguisher', detail: 'Pressure gauge in green zone & pin intact' },
-      { id: 'first_aid_kit', category: 'Safety Equipment', name: 'First aid kit', detail: 'Fully stocked emergency medical kit' },
-      { id: 'horn', category: 'Safety Equipment', name: 'Horn', detail: 'Electric warning horn loud & functional' },
+      { id: 'first_aid_kit', category: 'Safety Equipment', name: 'First aid kit', detail: 'Fully stocked emergency medical kit and in good condition' },
+      { id: 'horn', category: 'Safety Equipment', name: 'Horn', detail: 'Loud & functional' },
       { id: 'life_jackets', category: 'Safety Equipment', name: 'Life jackets', detail: 'Check adult & child PFD count & condition' },
-      { id: 'speakers', category: 'Electronics & Dashboard', name: 'Speakers', detail: 'Marine stereo & sound system clear' },
+      { id: 'speakers', category: 'Electronics & Dashboard', name: 'Speakers', detail: 'Stereo & sound system clear' },
       { id: 'dashboard_cover', category: 'Electronics & Dashboard', name: 'Dashboard cover', detail: 'Console canvas cover clean & present' },
       { id: 'ladder', category: 'Deck & Hull Hardware', name: 'Ladder', detail: 'Swim boarding ladder securely attached' },
       { id: 'cooler_box', category: 'Amenities & Cabin', name: 'Cooler box', detail: 'Cleaned, drained & ready for use' },
       { id: 'bilge_pump', category: 'Engine & Mechanical', name: 'Bilge pump', detail: 'Automatic float switch & pump tested' },
       { id: 'freshwater', category: 'Engine & Mechanical', name: 'Freshwater', detail: 'Water tank level & pump pressure verified' },
       { id: 'tissue', category: 'Amenities & Cabin', name: 'Tissue', detail: 'Restroom tissue stocked' },
-      { id: 'bin_basket', category: 'Amenities & Cabin', name: 'Bin basket', detail: 'Trash bin lined & empty' },
-      { id: 'toilet_brush', category: 'Amenities & Cabin', name: 'Toilet brush', detail: 'Sanitation brush & holder clean' }
+      { id: 'bin_basket', category: 'Amenities & Cabin', name: 'Bin basket', detail: 'Trash bin empty and washed' },
+      { id: 'toilet_brush', category: 'Amenities & Cabin', name: 'Toilet brush', detail: 'Toilet brush & holder clean' }
     ];
 
     let currentInspection = {};
     let savedReports = [];
     let currentFilter = 'all';
-
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-
-    async function initCloudStorage() {
-      try {
-        let firebaseConfig = null;
-        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-          firebaseConfig = JSON.parse(__firebase_config);
-        }
-
-        if (firebaseConfig) {
-          const app = initializeApp(firebaseConfig);
-          db = getFirestore(app);
-          auth = getAuth(app);
-
-          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-            const userCred = await signInWithCustomToken(auth, __initial_auth_token);
-            currentUser = userCred.user;
-          } else {
-            const userCred = await signInAnonymously(auth);
-            currentUser = userCred.user;
-          }
-
-          if (currentUser && db) {
-            subscribeToRealtimeInspections();
-          }
-        } else {
-          console.warn("Firestore config unavailable, using local cache mode.");
-          updateCloudStatus(false, 'Local Cache Mode');
-        }
-      } catch (err) {
-        console.error("Cloud initialization error:", err);
-        updateCloudStatus(false, 'Local Mode (Offline)');
-      }
-    }
-
-    function subscribeToRealtimeInspections() {
-      if (!db || !currentUser) return;
-      
-      const inspectionsCol = collection(db, 'artifacts', appId, 'public', 'data', 'inspections');
-
-      onSnapshot(inspectionsCol, (snapshot) => {
-        const fetchedReports = [];
-        snapshot.forEach(docSnap => {
-          fetchedReports.push(docSnap.data());
-        });
-
-        // In-memory sorting (Newest first)
-        fetchedReports.sort((a, b) => new Date(b.createdAt || b.date) - new Date(a.createdAt || a.date));
-
-        savedReports = fetchedReports;
-        localStorage.setItem('voodoo10_inspections', JSON.stringify(savedReports));
-        updateHistoryBadge();
-        updateCloudStatus(true, 'Fleet Live Sync Active');
-
-        if (!document.getElementById('tab-history').classList.contains('hidden')) {
-          renderHistoryList();
-        }
-      }, (error) => {
-        console.error("Firestore realtime listener error:", error);
-        updateCloudStatus(false, 'Offline / Cache Mode');
-      });
-    }
 
     function formatDateString(dateStr) {
       if (!dateStr) return 'dd/mm/yyyy';
@@ -551,6 +544,32 @@
       return expDate < today;
     }
 
+    function populateCityDropdowns(city) {
+      const boatSelect = document.getElementById('boat-select');
+      const inspectorSelect = document.getElementById('inspector-name');
+      const normalizedCity = (city || '').trim().toUpperCase();
+      const cityData = FLEET_DIRECTORY[normalizedCity];
+
+      if (!boatSelect || !inspectorSelect) return;
+
+      if (!normalizedCity || !cityData) {
+        boatSelect.innerHTML = '<option value="">-- Select City First --</option>';
+        boatSelect.disabled = true;
+
+        inspectorSelect.innerHTML = '<option value="">-- Select City First --</option>';
+        inspectorSelect.disabled = true;
+        return;
+      }
+
+      boatSelect.disabled = false;
+      boatSelect.innerHTML = '<option value="">-- Select Boat --</option>' +
+        cityData.boats.map(boat => `<option value="${boat.replace(/"/g, '&quot;')}">${boat}</option>`).join('');
+
+      inspectorSelect.disabled = false;
+      inspectorSelect.innerHTML = '<option value="">-- Select Inspector --</option>' +
+        cityData.inspectors.map(inspector => `<option value="${inspector.replace(/"/g, '&quot;')}">${inspector}</option>`).join('');
+    }
+
     function initInspectionState() {
       currentInspection = {};
       CHECKLIST_ITEMS.forEach(item => {
@@ -563,12 +582,37 @@
       updateDashboardStats();
     }
 
+    function handleCityChange() {
+      const citySelect = document.getElementById('city-select');
+      const selectedCity = citySelect ? citySelect.value : '';
+
+      VESSEL_INFO.city = selectedCity;
+      VESSEL_INFO.name = '';
+      VESSEL_INFO.licenseExp = '';
+
+      populateCityDropdowns(selectedCity);
+
+      const dateInput = document.getElementById('license-exp-date');
+      if (dateInput) dateInput.value = '';
+
+      const notesInput = document.getElementById('general-notes');
+      if (notesInput) notesInput.value = '';
+
+      setDeepCleaningStatus('no', false);
+      initInspectionState();
+      updateVesselIdentity();
+
+      if (selectedCity) {
+        showToast(`Loaded ${selectedCity} boats & inspectors`, 'map-pin', 'cyan');
+      }
+    }
+
     function handleBoatChange() {
-      const selectEl = document.getElementById('vessel-name');
+      const selectEl = document.getElementById('boat-select');
       if (selectEl) {
         VESSEL_INFO.name = selectEl.value;
       }
-      
+
       const inspectorInput = document.getElementById('inspector-name');
       if (inspectorInput) inspectorInput.value = '';
 
@@ -578,29 +622,40 @@
       const notesInput = document.getElementById('general-notes');
       if (notesInput) notesInput.value = '';
 
-      setDeepCleaningStatus('no');
+      setDeepCleaningStatus('no', false);
       initInspectionState();
       updateVesselIdentity();
 
-      showToast(`Selected ${VESSEL_INFO.name}. Reset fields!`, 'rotate-ccw', 'cyan');
+      if (VESSEL_INFO.name) {
+        showToast(`Selected ${VESSEL_INFO.name}. Fields reset!`, 'rotate-ccw', 'cyan');
+      }
     }
 
     function updateVesselIdentity() {
-      const nameSelect = document.getElementById('vessel-name');
+      const citySelect = document.getElementById('city-select');
+      if (citySelect) VESSEL_INFO.city = citySelect.value;
+
+      const nameSelect = document.getElementById('boat-select');
       if (nameSelect) VESSEL_INFO.name = nameSelect.value;
 
       const dateInput = document.getElementById('license-exp-date');
       if (dateInput) VESSEL_INFO.licenseExp = dateInput.value;
 
+      const headerCity = document.getElementById('header-city-name');
+      if (headerCity) headerCity.innerText = VESSEL_INFO.city || 'SELECT CITY';
+
       const headerVessel = document.getElementById('header-vessel-name');
-      if (headerVessel) headerVessel.innerText = VESSEL_INFO.name;
+      if (headerVessel) headerVessel.innerText = VESSEL_INFO.name || 'SELECT BOAT';
 
       const displayTag = document.getElementById('vessel-display-tag');
-      if (displayTag) displayTag.innerText = VESSEL_INFO.name;
+      if (displayTag) {
+        displayTag.innerText = VESSEL_INFO.name
+          ? `${VESSEL_INFO.name}${VESSEL_INFO.city ? ` (${VESSEL_INFO.city})` : ''}`
+          : 'Not Selected';
+      }
 
       const licTag = document.getElementById('license-display-tag');
       const licStatusBadge = document.getElementById('license-expiry-status');
-      
       const isExpired = isLicenseExpiredDate(VESSEL_INFO.licenseExp);
 
       if (dateInput) {
@@ -639,7 +694,7 @@
       updateDashboardStats();
     }
 
-    function setDeepCleaningStatus(status) {
+    function setDeepCleaningStatus(status, notify = true) {
       VESSEL_INFO.deepCleaned = status;
 
       const yesBtn = document.getElementById('dc-yes-btn');
@@ -655,7 +710,7 @@
       if (status === 'yes') {
         if (yesBtn) yesBtn.className = "px-4 py-2 rounded-lg text-xs font-black transition flex items-center space-x-1.5 border bg-emerald-600 border-emerald-500 text-white shadow-lg shadow-emerald-900/40";
         if (noBtn) noBtn.className = "px-4 py-2 rounded-lg text-xs font-black transition flex items-center space-x-1.5 border bg-slate-800 border-slate-700 text-slate-400 hover:text-white";
-        
+
         if (badge) {
           badge.innerText = "COMPLETED ✅";
           badge.className = "text-xs font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800";
@@ -668,13 +723,9 @@
         if (iconBg) iconBg.className = "p-3 rounded-2xl bg-emerald-900/50 text-emerald-400 border border-emerald-700 shrink-0";
 
         if (warningBanner) warningBanner.classList.add('hidden');
-        if (checklistContainer) {
-          checklistContainer.classList.remove('opacity-30', 'pointer-events-none');
-        }
-        if (submitCard) {
-          submitCard.classList.remove('opacity-30', 'pointer-events-none');
-        }
-        showToast('Deep cleaning verified! Checklist unlocked.', 'check-circle', 'emerald');
+        if (checklistContainer) checklistContainer.classList.remove('opacity-30', 'pointer-events-none');
+        if (submitCard) submitCard.classList.remove('opacity-30', 'pointer-events-none');
+        if (notify) showToast('Deep cleaning verified! Checklist unlocked.', 'check-circle', 'emerald');
       } else {
         if (noBtn) noBtn.className = "px-4 py-2 rounded-lg text-xs font-black transition flex items-center space-x-1.5 border bg-rose-600 border-rose-500 text-white shadow-lg shadow-rose-900/40";
         if (yesBtn) yesBtn.className = "px-4 py-2 rounded-lg text-xs font-black transition flex items-center space-x-1.5 border bg-slate-800 border-slate-700 text-slate-400 hover:text-white";
@@ -691,12 +742,9 @@
         if (iconBg) iconBg.className = "p-3 rounded-2xl bg-slate-700/50 text-slate-400 border border-slate-600 shrink-0";
 
         if (warningBanner) warningBanner.classList.remove('hidden');
-        if (checklistContainer) {
-          checklistContainer.classList.add('opacity-30', 'pointer-events-none');
-        }
-        if (submitCard) {
-          submitCard.classList.add('opacity-30', 'pointer-events-none');
-        }
+        if (checklistContainer) checklistContainer.classList.add('opacity-30', 'pointer-events-none');
+        if (submitCard) submitCard.classList.add('opacity-30', 'pointer-events-none');
+        if (notify) showToast('Checklist locked until deep cleaning is YES', 'lock', 'rose');
       }
 
       updateDashboardStats();
@@ -707,141 +755,91 @@
       if (!container) return;
       container.innerHTML = '';
 
-      const categories = {};
-      CHECKLIST_ITEMS.forEach(item => {
-        if (!categories[item.category]) categories[item.category] = [];
-        categories[item.category].push(item);
-      });
+      const categories = [...new Set(CHECKLIST_ITEMS.map(item => item.category))];
 
-      Object.keys(categories).forEach(catName => {
-        const catItems = categories[catName];
-        
-        const visibleItems = catItems.filter(item => {
+      categories.forEach(cat => {
+        const catItems = CHECKLIST_ITEMS.filter(item => {
+          if (item.category !== cat) return false;
           const st = currentInspection[item.id]?.status;
-          if (currentFilter === 'pending') return st !== 'yes' && st !== 'no';
           if (currentFilter === 'yes') return st === 'yes';
           if (currentFilter === 'no') return st === 'no';
+          if (currentFilter === 'pending') return st !== 'yes' && st !== 'no';
           return true;
         });
 
-        if (visibleItems.length === 0) return;
+        if (catItems.length === 0) return;
 
-        const catCard = document.createElement('div');
-        catCard.className = "bg-slate-800/80 border border-slate-700/60 rounded-2xl overflow-hidden shadow-xl";
+        const section = document.createElement('div');
+        section.className = "bg-slate-800/80 border border-slate-700/60 rounded-2xl overflow-hidden shadow-xl";
 
-        let itemsHtml = visibleItems.map(item => {
+        let rowsHtml = '';
+        catItems.forEach((item) => {
+          const itemIndex = CHECKLIST_ITEMS.findIndex(x => x.id === item.id) + 1;
           const state = currentInspection[item.id] || { status: null, remarks: '' };
           const isYes = state.status === 'yes';
           const isNo = state.status === 'no';
 
-          return `
-            <div id="item-row-${item.id}" class="p-4 border-b border-slate-700/50 last:border-b-0 hover:bg-slate-800/50 transition flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div class="flex-grow space-y-0.5">
+          rowsHtml += `
+            <div class="p-4 border-b border-slate-700/50 last:border-none hover:bg-slate-800/90 transition flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div class="flex-1 min-w-0">
                 <div class="flex items-center space-x-2">
+                  <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-900 text-cyan-400 border border-slate-700">#${itemIndex}</span>
                   <h4 class="text-sm font-bold text-white">${item.name}</h4>
-                  ${isYes ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">Passed</span>' : ''}
-                  ${isNo ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-950 text-rose-400 border border-rose-800">Issue</span>' : ''}
-                  ${!isYes && !isNo ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-950/80 text-amber-400 border border-amber-800/80">Pending</span>' : ''}
                 </div>
-                <p class="text-xs text-slate-400">${item.detail || ''}</p>
+                <p class="text-xs text-slate-400 mt-1">${item.detail}</p>
               </div>
 
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
-                <input type="text" 
-                       id="remark-${item.id}" 
-                       placeholder="Remarks / comments..." 
-                       value="${state.remarks || ''}"
-                       oninput="window.updateRemark('${item.id}', this.value)"
-                       class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-cyan-500 w-full sm:w-48 placeholder:text-slate-600" />
-
-                <div class="flex space-x-1 shrink-0">
-                  <button onclick="window.setItemStatus('${item.id}', 'yes')" type="button" 
-                          class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center space-x-1 border ${isYes ? 'bg-emerald-600 border-emerald-500 text-white shadow-lg shadow-emerald-900/40' : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white'}">
-                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+                <input
+                  type="text"
+                  value="${(state.remarks || '').replace(/"/g, '&quot;')}"
+                  oninput="updateRemark('${item.id}', this.value)"
+                  placeholder="Add remarks / notes..."
+                  class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-cyan-500 w-full sm:w-56"
+                />
+                <div class="flex items-center space-x-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onclick="setItemStatus('${item.id}', 'yes')"
+                    class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-xs font-black transition border flex items-center justify-center space-x-1 ${isYes ? 'bg-emerald-600 border-emerald-500 text-white shadow-lg shadow-emerald-900/40' : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white'}"
+                  >
                     <span>YES ✅</span>
                   </button>
-
-                  <button onclick="window.setItemStatus('${item.id}', 'no')" type="button" 
-                          class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center space-x-1 border ${isNo ? 'bg-rose-600 border-rose-500 text-white shadow-lg shadow-rose-900/40' : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white'}">
-                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                  <button
+                    type="button"
+                    onclick="setItemStatus('${item.id}', 'no')"
+                    class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-xs font-black transition border flex items-center justify-center space-x-1 ${isNo ? 'bg-rose-600 border-rose-500 text-white shadow-lg shadow-rose-900/40' : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white'}"
+                  >
                     <span>NO ❎</span>
                   </button>
                 </div>
               </div>
             </div>
           `;
-        }).join('');
+        });
 
-        catCard.innerHTML = `
+        section.innerHTML = `
           <div class="bg-slate-900/90 px-4 py-2.5 border-b border-slate-700/80 flex items-center justify-between">
-            <h3 class="text-xs font-extrabold text-cyan-400 uppercase tracking-wider flex items-center gap-2">
-              <i data-lucide="folder" class="w-3.5 h-3.5"></i>
-              ${catName}
-            </h3>
-            <span class="text-[10px] font-bold text-slate-400 bg-slate-800 px-2 py-0.5 rounded-full">${visibleItems.length} items</span>
+            <span class="text-xs font-black uppercase tracking-wider text-cyan-400">${cat}</span>
+            <span class="text-[11px] font-bold text-slate-400">${catItems.length} item(s)</span>
           </div>
-          <div>${itemsHtml}</div>
+          <div>${rowsHtml}</div>
         `;
 
-        container.appendChild(catCard);
+        container.appendChild(section);
       });
-
-      if (window.lucide) lucide.createIcons();
     }
 
-    function setItemStatus(itemId, status) {
-      if (!currentInspection[itemId]) {
-        currentInspection[itemId] = { status: null, remarks: '' };
-      }
-      currentInspection[itemId].status = status;
+    function setItemStatus(id, status) {
+      if (!currentInspection[id]) currentInspection[id] = { status: null, remarks: '' };
+      currentInspection[id].status = status;
       renderChecklist();
       updateDashboardStats();
     }
 
-    function updateRemark(itemId, value) {
-      if (!currentInspection[itemId]) {
-        currentInspection[itemId] = { status: null, remarks: '' };
-      }
-      currentInspection[itemId].remarks = value;
-    }
-
-    function updateDashboardStats() {
-      let yesCount = 0;
-      let noCount = 0;
-
-      if (VESSEL_INFO.deepCleaned === 'yes') yesCount++;
-      else if (VESSEL_INFO.deepCleaned === 'no') noCount++;
-
-      const isExpired = isLicenseExpiredDate(VESSEL_INFO.licenseExp);
-      if (isExpired) {
-        noCount++;
-      } else if (VESSEL_INFO.licenseExp !== '') {
-        yesCount++;
-      }
-
-      Object.values(currentInspection).forEach(it => {
-        if (it.status === 'yes') yesCount++;
-        if (it.status === 'no') noCount++;
-      });
-
-      const totalItems = 25;
-      const answeredCount = yesCount + noCount;
-      const pendingCount = totalItems - answeredCount;
-      const pct = Math.round((answeredCount / totalItems) * 100);
-
-      const statTotal = document.getElementById('stat-total');
-      const statYes = document.getElementById('stat-yes');
-      const statNo = document.getElementById('stat-no');
-      const statPending = document.getElementById('stat-pending');
-      const pctBadge = document.getElementById('completion-percentage');
-      const progressBar = document.getElementById('progress-bar');
-
-      if (statTotal) statTotal.innerText = totalItems;
-      if (statYes) statYes.innerText = yesCount;
-      if (statNo) statNo.innerText = noCount;
-      if (statPending) statPending.innerText = pendingCount;
-      if (pctBadge) pctBadge.innerText = `${pct}% Completed`;
-      if (progressBar) progressBar.style.width = `${pct}%`;
+    function updateRemark(id, value) {
+      if (!currentInspection[id]) currentInspection[id] = { status: null, remarks: '' };
+      currentInspection[id].remarks = value;
     }
 
     function setFilter(filter) {
@@ -851,102 +849,70 @@
       });
       const activeBtn = document.getElementById(`filter-${filter}`);
       if (activeBtn) {
-        activeBtn.className = "filter-btn text-xs px-3 py-1.5 rounded-lg font-bold transition bg-cyan-600 text-white shadow";
+        activeBtn.className = "filter-btn text-xs px-3 py-1.5 rounded-lg font-bold transition bg-slate-700 text-white";
       }
       renderChecklist();
     }
 
     function markAllYes() {
+      if (VESSEL_INFO.deepCleaned !== 'yes') {
+        showToast('Set Deep Cleaning to YES first', 'lock', 'rose');
+        return;
+      }
       CHECKLIST_ITEMS.forEach(item => {
         if (!currentInspection[item.id]) currentInspection[item.id] = { status: null, remarks: '' };
         currentInspection[item.id].status = 'yes';
       });
       renderChecklist();
       updateDashboardStats();
-      showToast('All checklist items marked as Passed (YES)!', 'check-circle-2', 'emerald');
+      showToast('All 23 checklist items marked YES', 'check-circle-2', 'emerald');
     }
 
     function applyPresetDefaults() {
       initInspectionState();
-      showToast('Reset all checklist items to unselected neutral state', 'rotate-ccw', 'amber');
+      showToast('Checklist items reset to pending', 'rotate-ccw', 'cyan');
     }
 
-    async function saveInspectionReport() {
-      if (VESSEL_INFO.deepCleaned !== 'yes') {
-        showToast('Cannot save report: Deep cleaning must be set to YES', 'alert-triangle', 'rose');
-        return;
-      }
+    function updateDashboardStats() {
+      let yesCount = 0;
+      let noCount = 0;
+      let pendingCount = 0;
 
-      const vesselSelect = document.getElementById('vessel-name');
-      const vessel = vesselSelect ? vesselSelect.value : VESSEL_INFO.name;
-      const inspector = document.getElementById('inspector-name').value.trim();
-      const date = document.getElementById('inspection-date').value;
-      const shift = document.getElementById('inspection-shift').value;
-      const notes = document.getElementById('general-notes').value.trim();
+      if (VESSEL_INFO.deepCleaned === 'yes') yesCount++;
+      else noCount++;
 
-      if (!inspector) {
-        showToast('Please enter Inspector Name before saving', 'alert-circle', 'rose');
-        document.getElementById('inspector-name').focus();
-        return;
-      }
+      const isExpired = isLicenseExpiredDate(VESSEL_INFO.licenseExp);
+      if (isExpired) noCount++;
+      else if (VESSEL_INFO.licenseExp) yesCount++;
 
-      const unanswered = CHECKLIST_ITEMS.filter(item => {
+      CHECKLIST_ITEMS.forEach(item => {
         const st = currentInspection[item.id]?.status;
-        return st !== 'yes' && st !== 'no';
+        if (st === 'yes') yesCount++;
+        else if (st === 'no') noCount++;
+        else pendingCount++;
       });
 
-      if (unanswered.length > 0) {
-        showToast(`Please select YES or NO for all items (${unanswered.length} remaining)`, 'alert-triangle', 'amber');
-        return;
-      }
+      const totalItems = CHECKLIST_ITEMS.length + 2;
+      const evaluated = CHECKLIST_ITEMS.length - pendingCount;
+      const pct = Math.round((evaluated / CHECKLIST_ITEMS.length) * 100);
 
-      const report = {
-        id: 'INS-' + Date.now(),
-        vessel: vessel,
-        licenseExp: VESSEL_INFO.licenseExp,
-        deepCleaned: VESSEL_INFO.deepCleaned,
-        inspector: inspector,
-        date: date,
-        shift: shift,
-        generalNotes: notes,
-        createdAt: new Date().toISOString(),
-        items: JSON.parse(JSON.stringify(currentInspection))
-      };
+      const statTotal = document.getElementById('stat-total');
+      const statYes = document.getElementById('stat-yes');
+      const statNo = document.getElementById('stat-no');
+      const statPending = document.getElementById('stat-pending');
+      const pctEl = document.getElementById('completion-percentage');
+      const barEl = document.getElementById('progress-bar');
+      const filterAll = document.getElementById('filter-all');
+      const filterPending = document.getElementById('filter-pending');
 
-      // Save to local cache first
-      savedReports.unshift(report);
-      localStorage.setItem('voodoo10_inspections', JSON.stringify(savedReports));
-      updateHistoryBadge();
-
-      // Publish to Firestore Realtime Cloud Database
-      if (db && currentUser) {
-        try {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'inspections', report.id);
-          await setDoc(docRef, report);
-          showToast(`Published live to cloud for colleagues!`, 'cloud-upload', 'emerald');
-        } catch (err) {
-          console.error("Firestore publish error:", err);
-          showToast(`Saved locally (Cloud publish failed)`, 'alert-circle', 'amber');
-        }
-      } else {
-        showToast(`Saved to local history`, 'save', 'emerald');
-      }
-
-      openModal(report);
-    }
-
-    function fetchCloudReports(showNotification = false) {
-      if (showNotification) {
-        showToast('Realtime live database active', 'cloud-check', 'emerald');
-      }
-    }
-
-    function updateCloudStatus(isOnline, text) {
-      const badge = document.getElementById('cloud-status-badge');
-      const statusText = document.getElementById('cloud-status-text');
-      if (badge && statusText) {
-        statusText.innerText = text;
-      }
+      if (statTotal) statTotal.innerText = totalItems;
+      if (statYes) statYes.innerText = yesCount;
+      if (statNo) statNo.innerText = noCount;
+      if (statPending) statPending.innerText = pendingCount;
+      if (pctEl) pctEl.innerText = `${pct}% Complete`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (filterAll) filterAll.innerText = `All (${CHECKLIST_ITEMS.length})`;
+      if (filterPending) filterPending.innerText = `Pending (${pendingCount})`;
     }
 
     function loadSavedReports() {
@@ -986,19 +952,26 @@
       if (!container) return;
       container.innerHTML = '';
 
-      if (savedReports.length === 0) {
+      const cityFilterEl = document.getElementById('history-city-filter');
+      const selectedCityFilter = cityFilterEl ? cityFilterEl.value : 'ALL';
+
+      const filteredReports = selectedCityFilter === 'ALL'
+        ? savedReports
+        : savedReports.filter(r => (r.city || '').toUpperCase() === selectedCityFilter);
+
+      if (filteredReports.length === 0) {
         container.innerHTML = `
           <div class="text-center py-12 text-slate-500">
             <i data-lucide="clipboard" class="w-12 h-12 mx-auto mb-3 opacity-40"></i>
-            <p class="text-sm font-medium">No saved inspection records found.</p>
-            <p class="text-xs mt-1">Complete an inspection on the main tab and click 'Save & Generate Report'.</p>
+            <p class="text-sm font-medium">No saved inspection records found${selectedCityFilter !== 'ALL' ? ` for ${selectedCityFilter}` : ''}.</p>
+            <p class="text-xs mt-1">Complete an inspection on the main tab and click 'Save &amp; Generate Report'.</p>
           </div>
         `;
         if (window.lucide) lucide.createIcons();
         return;
       }
 
-      savedReports.forEach((rep) => {
+      filteredReports.forEach((rep) => {
         let yesCount = 0;
         let noCount = 0;
 
@@ -1026,7 +999,8 @@
         card.innerHTML = `
           <div class="space-y-1">
             <div class="flex items-center space-x-2 flex-wrap gap-y-1">
-              <span class="font-bold text-white text-base">${rep.vessel || 'VOODOO 10'}</span>
+              ${rep.city ? `<span class="text-[10px] font-black px-2 py-0.5 rounded bg-amber-950/90 text-amber-300 border border-amber-700/70 uppercase">${rep.city}</span>` : ''}
+              <span class="font-bold text-white text-base">${rep.vessel || 'Unknown Boat'}</span>
               <span class="text-xs px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-mono font-bold">${rep.date || ''} (${rep.shift || ''})</span>
               ${rep.deepCleaned === 'yes' ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">DEEP CLEANED</span>' : ''}
               ${isExpired ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-950 text-rose-400 border border-rose-800">LICENSE EXPIRED 🚨</span>' : ''}
@@ -1049,10 +1023,10 @@
             </div>
 
             <div class="flex items-center space-x-1">
-              <button onclick='window.viewSavedReport("${rep.id}")' class="p-2 bg-cyan-950/60 hover:bg-cyan-900/80 text-cyan-300 rounded-lg border border-cyan-800/60 transition" title="View / Print Sheet">
+              <button onclick='viewSavedReport("${rep.id}")' class="p-2 bg-cyan-950/60 hover:bg-cyan-900/80 text-cyan-300 rounded-lg border border-cyan-800/60 transition" title="View / Print Sheet">
                 <i data-lucide="printer" class="w-4 h-4"></i>
               </button>
-              <button onclick='window.deleteReport("${rep.id}")' class="p-2 bg-slate-800 hover:bg-rose-950 hover:text-rose-400 text-slate-400 rounded-lg transition" title="Delete">
+              <button onclick='deleteReport("${rep.id}")' class="p-2 bg-slate-800 hover:bg-rose-950 hover:text-rose-400 text-slate-400 rounded-lg transition" title="Delete">
                 <i data-lucide="trash-2" class="w-4 h-4"></i>
               </button>
             </div>
@@ -1063,33 +1037,6 @@
       });
 
       if (window.lucide) lucide.createIcons();
-    }
-
-    async function deleteReport(reportId) {
-      savedReports = savedReports.filter(r => r.id !== reportId);
-      localStorage.setItem('voodoo10_inspections', JSON.stringify(savedReports));
-      
-      if (db && currentUser) {
-        try {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'inspections', reportId);
-          await deleteDoc(docRef);
-        } catch (err) {
-          console.error("Error deleting document from Firestore:", err);
-        }
-      }
-
-      renderHistoryList();
-      updateHistoryBadge();
-      showToast('Record deleted & synced to cloud', 'trash-2');
-    }
-
-    function clearHistory() {
-      if (savedReports.length === 0) return;
-      savedReports = [];
-      localStorage.removeItem('voodoo10_inspections');
-      renderHistoryList();
-      updateHistoryBadge();
-      showToast('Local cache cleared', 'check');
     }
 
     function viewSavedReport(reportId) {
@@ -1133,7 +1080,7 @@
 
       let itemsRowsHtml = `
         <tr class="border-b border-slate-700/50 text-xs bg-slate-900/40">
-          <td class="py-2.5 px-3 font-semibold text-white print-text-dark">0. Boat License & Registration</td>
+          <td class="py-2.5 px-3 font-semibold text-white print-text-dark">0. Boat License &amp; Registration</td>
           <td class="py-2.5 px-3 text-slate-400 font-mono print-text-dark">Expiration Date: ${formatDateString(report.licenseExp)}</td>
           <td class="py-2.5 px-3 font-bold">
             ${isLicenseExpired ? '<span class="text-rose-400">❎ EXPIRED (ISSUE)</span>' : '<span class="text-emerald-400">✅ VALID</span>'}
@@ -1168,13 +1115,14 @@
           <div>
             <h2 class="text-2xl font-black uppercase tracking-tight text-white print-text-dark">BOAT WEEKLY INSPECTION SHEET</h2>
             <p class="text-xs font-bold text-cyan-400 mt-1 flex items-center gap-2 flex-wrap">
+              ${report.city ? `<span>City: <strong class="text-amber-300 print-text-dark">${report.city}</strong></span> |` : ''}
               <span>Boat Name: ${report.vessel}</span> | 
               <span>License Exp: ${reportLicenseExp}</span>
               ${isLicenseExpired ? '<span class="px-2 py-0.5 rounded bg-rose-950 text-rose-400 border border-rose-800 text-[10px] font-black">EXPIRED 🚨 (ISSUE)</span>' : '<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-black">VALID ✅</span>'}
             </p>
           </div>
           <div class="text-right">
-            <p class="text-xs text-slate-400 print-text-dark">Date & Shift:</p>
+            <p class="text-xs text-slate-400 print-text-dark">Date &amp; Shift:</p>
             <p class="text-sm font-black text-white print-text-dark">${report.date || ''} (${report.shift || ''})</p>
           </div>
         </div>
@@ -1183,7 +1131,7 @@
           <span class="font-bold flex items-center gap-1.5">
             <i data-lucide="sparkles" class="w-4 h-4"></i> Boat Deep Cleaning Status:
           </span>
-          <span class="font-black px-2.5 py-0.5 rounded bg-emerald-900 border border-emerald-700">COMPLETED & VERIFIED (YES)</span>
+          <span class="font-black px-2.5 py-0.5 rounded bg-emerald-900 border border-emerald-700">COMPLETED &amp; VERIFIED (YES)</span>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-900/80 p-3 rounded-xl border border-slate-700/60 print-card">
@@ -1270,39 +1218,222 @@
       }, 3000);
     }
 
-    // Attach global window handlers so HTML inline events continue working
-    window.handleBoatChange = handleBoatChange;
-    window.updateVesselIdentity = updateVesselIdentity;
-    window.setDeepCleaningStatus = setDeepCleaningStatus;
-    window.setItemStatus = setItemStatus;
-    window.updateRemark = updateRemark;
-    window.setFilter = setFilter;
-    window.markAllYes = markAllYes;
-    window.applyPresetDefaults = applyPresetDefaults;
-    window.saveInspectionReport = saveInspectionReport;
-    window.fetchCloudReports = fetchCloudReports;
-    window.switchTab = switchTab;
-    window.deleteReport = deleteReport;
-    window.clearHistory = clearHistory;
-    window.viewSavedReport = viewSavedReport;
-    window.exportAllDataJSON = exportAllDataJSON;
-    window.closeModal = closeModal;
+    // Fallback local save/delete/sync handlers (overridden when Firebase connects)
+    window.cloudSyncHooks = {
+      publishReport: async function() {},
+      deleteReport: async function() {},
+      refreshCloud: function(showNotification) {
+        const spinIcon = document.getElementById('sync-spin-icon');
+        if (spinIcon) spinIcon.classList.add('animate-spin');
+        setTimeout(() => {
+          if (spinIcon) spinIcon.classList.remove('animate-spin');
+          if (showNotification) showToast('Local fleet cache refreshed', 'cloud-check', 'emerald');
+        }, 400);
+      }
+    };
 
-    window.onload = function() {
+    async function saveInspectionReport() {
+      if (VESSEL_INFO.deepCleaned !== 'yes') {
+        showToast('Cannot save report: Deep cleaning must be set to YES', 'alert-triangle', 'rose');
+        return;
+      }
+
+      const citySelect = document.getElementById('city-select');
+      const city = citySelect ? citySelect.value : VESSEL_INFO.city;
+      const vesselSelect = document.getElementById('boat-select');
+      const vessel = vesselSelect ? vesselSelect.value : VESSEL_INFO.name;
+      const inspector = document.getElementById('inspector-name').value.trim();
+      const date = document.getElementById('inspection-date').value;
+      const shift = document.getElementById('inspection-shift').value;
+      const notes = document.getElementById('general-notes').value.trim();
+
+      if (!city) {
+        showToast('Please select a City before saving', 'map-pin', 'rose');
+        if (citySelect) citySelect.focus();
+        return;
+      }
+
+      if (!vessel) {
+        showToast('Please select a Boat Name before saving', 'anchor', 'rose');
+        if (vesselSelect) vesselSelect.focus();
+        return;
+      }
+
+      if (!inspector) {
+        showToast('Please select an Inspector Name before saving', 'alert-circle', 'rose');
+        document.getElementById('inspector-name').focus();
+        return;
+      }
+
+      const unanswered = CHECKLIST_ITEMS.filter(item => {
+        const st = currentInspection[item.id]?.status;
+        return st !== 'yes' && st !== 'no';
+      });
+
+      if (unanswered.length > 0) {
+        showToast(`Please select YES or NO for all items (${unanswered.length} remaining)`, 'alert-triangle', 'amber');
+        return;
+      }
+
+      const report = {
+        id: 'INS-' + Date.now(),
+        city: city,
+        vessel: vessel,
+        licenseExp: VESSEL_INFO.licenseExp,
+        deepCleaned: VESSEL_INFO.deepCleaned,
+        inspector: inspector,
+        date: date,
+        shift: shift,
+        generalNotes: notes,
+        createdAt: new Date().toISOString(),
+        items: JSON.parse(JSON.stringify(currentInspection))
+      };
+
+      savedReports.unshift(report);
+      try {
+        localStorage.setItem('voodoo10_inspections', JSON.stringify(savedReports));
+      } catch (e) {}
+      updateHistoryBadge();
+
+      await window.cloudSyncHooks.publishReport(report);
+      openModal(report);
+    }
+
+    async function deleteReport(reportId) {
+      savedReports = savedReports.filter(r => r.id !== reportId);
+      try {
+        localStorage.setItem('voodoo10_inspections', JSON.stringify(savedReports));
+      } catch (e) {}
+      await window.cloudSyncHooks.deleteReport(reportId);
+      renderHistoryList();
+      updateHistoryBadge();
+      showToast('Record deleted', 'trash-2');
+    }
+
+    function fetchCloudReports(showNotification = false) {
+      window.cloudSyncHooks.refreshCloud(showNotification);
+    }
+
+    function bootstrapInspectionApp() {
       const dateInput = document.getElementById('inspection-date');
-      if (dateInput) {
+      if (dateInput && !dateInput.value) {
         dateInput.value = new Date().toISOString().split('T')[0];
       }
 
+      const citySelect = document.getElementById('city-select');
+      const initialCity = (citySelect && citySelect.value) ? citySelect.value : 'ABU DHABI';
+      if (citySelect && !citySelect.value) {
+        citySelect.value = initialCity;
+      }
+
+      populateCityDropdowns(initialCity);
       initInspectionState();
       loadSavedReports();
-      setDeepCleaningStatus('no');
+      setDeepCleaningStatus('no', false);
+      updateVesselIdentity();
 
-      if (window.lucide) lucide.createIcons();
+      if (window.lucide) {
+        try { lucide.createIcons(); } catch (e) {}
+      }
+    }
 
-      // Initialize Firebase Cloud Sync
-      initCloudStorage();
-    };
+    // Run immediately and also on DOMContentLoaded so dropdowns are guaranteed populated
+    bootstrapInspectionApp();
+    document.addEventListener('DOMContentLoaded', bootstrapInspectionApp);
+  </script>
+
+  <!-- Safe Asynchronous Firebase Cloud Sync Module (Isolated so network issues never affect dropdowns) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'auh-fleet-data';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+
+    function subscribeRealtime() {
+      if (!db || !currentUser) return;
+      const inspectionsCol = collection(db, 'artifacts', appId, 'public', 'data', 'inspections');
+
+      onSnapshot(inspectionsCol, (snapshot) => {
+        const fetchedReports = [];
+        snapshot.forEach(docSnap => {
+          fetchedReports.push(docSnap.data());
+        });
+
+        fetchedReports.sort((a, b) => new Date(b.createdAt || b.date) - new Date(a.createdAt || a.date));
+        savedReports = fetchedReports;
+        try {
+          localStorage.setItem('voodoo10_inspections', JSON.stringify(savedReports));
+        } catch (e) {}
+        updateHistoryBadge();
+
+        const historyTab = document.getElementById('tab-history');
+        if (historyTab && !historyTab.classList.contains('hidden')) {
+          renderHistoryList();
+        }
+      }, (err) => {
+        console.warn("Firestore snapshot listener warning:", err);
+      });
+    }
+
+    async function initFirebaseSafely() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (currentUser && db) {
+          subscribeRealtime();
+
+          window.cloudSyncHooks.publishReport = async function(report) {
+            try {
+              const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'inspections', report.id);
+              await setDoc(docRef, report);
+              showToast('Published live to cloud for colleagues!', 'cloud-upload', 'emerald');
+            } catch (err) {
+              console.warn("Cloud publish fallback:", err);
+              showToast('Saved locally (Cloud sync unavailable)', 'alert-circle', 'amber');
+            }
+          };
+
+          window.cloudSyncHooks.deleteReport = async function(reportId) {
+            try {
+              const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'inspections', reportId);
+              await deleteDoc(docRef);
+            } catch (err) {
+              console.warn("Cloud delete warning:", err);
+            }
+          };
+
+          window.cloudSyncHooks.refreshCloud = function(showNotification) {
+            const spinIcon = document.getElementById('sync-spin-icon');
+            if (spinIcon) spinIcon.classList.add('animate-spin');
+            subscribeRealtime();
+            setTimeout(() => {
+              if (spinIcon) spinIcon.classList.remove('animate-spin');
+              if (showNotification) showToast('Fleet cloud logs synced!', 'cloud-check', 'emerald');
+            }, 500);
+          };
+        }
+      } catch (err) {
+        console.warn("Firebase optional cloud sync skipped:", err);
+      }
+    }
+
+    initFirebaseSafely();
   </script>
 </body>
 </html>
